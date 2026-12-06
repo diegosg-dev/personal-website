@@ -1,299 +1,236 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="tonal" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SGDev: AI tools and videos on choosing AI models</title>
-<meta name="description" content="Frond, Arbor and VPSAgent are three AI projects in use today, and the SGDev YouTube channel covers what AI models cost and which one fits a job.">
+<title>SGDev | Diego builds AI tools and tests them on camera</title>
+<meta name="description" content="Portfolio of Diego (SGDev): Frond, Arbor and VPSAgent, plus a YouTube channel on what AI models really cost.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SGDev: AI tools and videos on choosing AI models">
-<meta property="og:description" content="Three AI projects in use today, and a YouTube channel on what AI models cost.">
+<meta property="og:title" content="SGDev | AI tools, built and tested on camera">
+<meta property="og:description" content="Frond, Arbor, VPSAgent and the SGDev YouTube channel.">
 <meta property="og:url" content="https://sgdev.es/">
 <meta property="og:image" content="https://sgdev.es/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sgdev.es/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/sgdev-avatar.png">
 <meta name="theme-color" content="#0d1013">
-<link rel="canonical" href="https://sgdev.es/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #0d1013; --p-surface: #13171c; --p-ink: #f3f6fa; --p-muted: #93a1b2;
-  --p-accent: #2eb4f5; --p-accent-ink: #0d1013; --p-action: #2eb4f5; --p-action-ink: #0d1013;
-  --p-inv-bg: #f3f6fa; --p-inv-surface: #e0e3e7; --p-inv-ink: #0d1013; --p-inv-muted: #595d60;
-  --p-inv-accent: #0d1013; --p-inv-accent-ink: #f3f6fa; --p-inv-action: #0d1013; --p-inv-action-ink: #f3f6fa;
-  --font-display: "Funnel Display", system-ui, sans-serif;
-  --font-text: "Funnel Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --ly-scale: 0.98;
-}
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
-<style>
-  /* the hero window: Arbor's own dark chat screen, drawn in HTML (sidebar, a council exchange) */
-  .arbor { background: #1c1d1f; color: #e7e8ea; border-radius: 12px; overflow: hidden; font: 400 14px/1.5 var(--font-text);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 32px 64px -32px rgb(0 0 0 / .8); text-align: left; }
-  .arbor__bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px; border-bottom: 1px solid rgb(255 255 255 / .07); color: #9a9da3; font-size: 13px; }
-  .arbor__dots { display: flex; gap: 6px; } .arbor__dots i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / .14); }
-  .arbor__bar b { color: #e7e8ea; font-weight: 500; } .arbor__bar .sp { flex: 1; }
-  .arbor__body { display: grid; grid-template-columns: 232px 1fr; min-height: 420px; }
-  .arbor__side { background: #18191b; border-right: 1px solid rgb(255 255 255 / .07); padding: 12px 8px; display: grid; align-content: start; gap: 2px; font-size: 13px; }
-  .arbor__side span { display: block; padding: 7px 10px; border-radius: 8px; color: #c9cbcf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .arbor__side .lbl { color: #7f838a; padding-top: 14px; }
-  .arbor__side .on { background: rgb(255 255 255 / .07); color: #f1f2f4; }
-  .arbor__chat { display: grid; align-content: start; gap: 12px; padding: 20px 28px; min-width: 0; }
-  .arbor__me { justify-self: end; max-width: 80%; background: #2a2c2f; border-radius: 16px; padding: 8px 14px; }
-  .arbor__stage { display: flex; align-items: center; gap: 8px; color: #9a9da3; font-size: 13px; }
-  .arbor__stage::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .arbor__ans { margin: 0; max-width: 60ch; }
-  .arbor__ans b { font-weight: 500; color: #fff; }
-  .arbor__acts { display: flex; gap: 8px; }
-  .arbor__acts span { height: 30px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; font-size: 13px; background: rgb(255 255 255 / .07); color: #e7e8ea; }
-  @media (max-width: 639px) {
-    .arbor__body { grid-template-columns: 1fr; } .arbor__side { display: none; }
-    .arbor__bar .sp ~ span { display: none; } .arbor__chat { padding: 14px 16px; font-size: 13px; }
-    .arbor__acts span + span { display: none; }
-  }
-  /* the videos: the newest long video large on the left, four more as rows from the split line */
-  .vid-lead { display: grid; gap: var(--s-4); color: inherit; text-decoration: none; }
-  .vid-lead .frame { aspect-ratio: 16 / 9; }
-  .vid-lead h3 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); }
-  .vid-rows a { display: grid; gap: var(--s-1); color: inherit; text-decoration: none; }
-  .vid-rows b { font-weight: 500; }
-  .vid-meta { color: var(--muted); font-size: var(--t-small); }
-  @media (max-width: 1023px) { .vid-lead { margin-top: var(--s-7); } }
-  .logo-prompt { width: 22px; height: 17px; color: var(--accent); flex: none; }
-  .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
-  .facts li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
-  @media (max-width: 1023px) { #council .frame { margin-top: var(--s-7); } }
-  @media (max-width: 639px) { #council .frame { --ratio: 125%; } }
-  .hero__window button.loop-pause:focus-visible { outline-color: #0d1013; }
-  .hero__window .arbor button.loop-pause:focus-visible { outline-color: var(--p-accent); }
-  @media (max-width: 639px) { #projects { min-height: calc(2 * 100lvh); } main #projects[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: none; } }
-  #questions .ic-row { color: inherit; text-decoration: none; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!-- type: software (a developer's AI projects and his YouTube channel)
-     deal: hero centred, nav nav-mega, close close-type, footer footer-columns (re-dealt: footer-statement turns the main button grey on its lit ground), rhythm dark-band, buttons tonal, mark: the client's own >_ prompt (favicon.svg), in place of the dealt ring;
-     palette: the client's own (#0d1013 ground, #2eb4f5 accent, from the old site and the channel's thumbnails), type funnel, radius sharp, lit ground sky
-     effect: fluted-glass in the hero frame. moments: pinned-chapters in #projects. -->
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><svg class="logo-prompt" viewBox="12 18 40 30" aria-hidden="true"><path d="M15 22L28 32L15 42" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="square"/><path d="M34 44H49" stroke="currentColor" stroke-width="5.5" stroke-linecap="square"/></svg>SGDev</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#videos">Videos</a></div>
-      <div class="nav__item">
-        <a class="nav__link" href="#projects">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Learn and chat</p>
-              <a href="https://frond.academy">Frond<span>Python on a skill tree</span></a>
-              <a href="#projects">Arbor<span>Any model, your own key</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Host and compare</p>
-              <a href="https://vpsagent.sgdev.es">VPSAgent<span>A server for your AI agent</span></a>
-              <a href="#council">Council<span>Three models, one answer</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#videos">
-              <div class="panel"><img class="frame__img" src="img/yt-193119Kxsk4.jpg" alt="Thumbnail: Wrong pick?, with three bars and the third one ticked" loading="lazy"></div>
-              <span class="t-card">New video</span>
-              <span class="t-small muted">Picking the right AI model</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#council">Council</a></div>
-      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://www.youtube.com/@DiegoSGDev?sub_confirmation=1">Subscribe on YouTube</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-  </div>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="SGDev, back to the top"><span class="logo__p">&gt;<i>_</i></span><span class="logo__sg">SG</span><span class="logo__dev">Dev</span></a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#work"><span>01</span>work</a>
+    <a href="#channel"><span>02</span>channel</a>
+    <a href="#about"><span>03</span>about</a>
+    <a href="#contact"><span>04</span>contact</a>
+  </nav>
+  <button class="bar__term" type="button" data-term-open aria-haspopup="dialog"><span class="kbd">/</span><span class="bar__term-label">type a command</span></button>
 </header>
 
 <main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
-        <a class="pill" href="https://frond.academy"><span>Frond is open</span><span class="muted">Python, first branch free</span></a>
-        <h1 id="hero-h">AI tools and videos by SGDev</h1>
-        <p class="hero__lead">Frond teaches Python in 106 lessons, Arbor asks three models one question, and VPSAgent gives your AI agent its own server.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://www.youtube.com/@DiegoSGDev?sub_confirmation=1">Subscribe on YouTube<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#projects">See the projects</a></div>
-      </div>
-      <div class="hero__window" data-fx="fluted-glass" data-fx-seed="7" role="img" aria-label="Arbor's council answering which model should summarise 400 support tickets a day">
-        <div class="ly-piece arbor" aria-hidden="true">
-          <div class="arbor__bar"><span class="arbor__dots"><i></i><i></i><i></i></span><b>Arbor</b><span class="sp"></span><span>Council · 3 models</span></div>
-          <div class="arbor__body">
-            <div class="arbor__side">
-              <span>New chat</span><span>Search</span>
-              <span class="lbl">Today</span>
-              <span class="on">Model for 400 tickets a day</span>
-              <span>Steelman: one-user apps</span>
-              <span>Local models on a desk GPU</span>
-            </div>
-            <div class="arbor__chat" data-ly-steps="900">
-              <div class="arbor__me">Which model should summarise 400 support tickets a day?</div>
-              <div class="arbor__stage" data-step>Gathering (3/3) · Cross-examining (3/3) · Synthesizing</div>
-              <p class="arbor__ans" data-step>Use a <b>small model</b> for the summaries and send the hardest 5% to a large one. The panel agreed on cost and split on how often the small one misses refund requests.</p>
-              <div class="arbor__acts" data-step><span>Agreements vs. Disagreements</span><span>Inspect panel</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section" id="videos" aria-labelledby="videos-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="videos-h">Videos on the SGDev channel. <span class="muted">What AI models cost, and which one fits the job.</span></h2>
-      </div>
-      <div class="grid grid--top">
-        <ul class="rows vid-rows span-5">
-          <li><a href="https://www.youtube.com/watch?v=bWEi3QkmIa0"><b>The real AI war isn’t about models anymore</b><span class="vid-meta">16 November 2026</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=ZqNycCxplr4"><b>How long until the best AI runs on your desk?</b><span class="vid-meta">11 November 2026</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=mTkIAemrIIg"><b>What if your software had only one user?</b><span class="vid-meta">9 November 2026</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=HYIvOS_AUhc"><b>I rebuilt Whisper Flow and made it open source</b><span class="vid-meta">14 October 2026</span></a></li>
-        </ul>
-        <a class="vid-lead span-6 start-7" href="https://www.youtube.com/watch?v=193119Kxsk4">
-          <div class="frame frame--photo"><img class="frame__img" src="img/yt-193119Kxsk4.jpg" alt="Thumbnail: Wrong pick?, with three bars and the third one ticked" width="1280" height="720" loading="lazy"></div>
-          <span class="t-card">You’re choosing the wrong AI model for the job</span>
-          <span class="vid-meta">22 November 2026 · the newest video</span>
-        </a>
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+    <div class="hero__inner">
+      <p class="hero__prompt mono"><span class="blue">diego@sgdev</span>:<span class="dim">~</span>$ <span id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
+      <h1 class="mega" id="hero-title">
+        <span class="line"><span>I build AI tools</span></span>
+        <span class="line"><span>and test them</span></span>
+        <span class="line blue"><span>on camera.</span></span>
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__who">Diego, economics student. I ship small products around AI models, then make videos about what those models cost and when each one is worth it.</p>
+        <dl class="hero__stats mono">
+          <div><dt>projects</dt><dd>03</dd></div>
+          <div><dt>videos</dt><dd>07</dd></div>
+          <div><dt>python lessons on frond</dt><dd>106</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="section" id="projects" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="projects-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="projects-h">SGDev projects in use today</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>Frond teaches Python on a skill tree</h3>
-            <p>106 lessons in five branches, checked by real Python in your browser. The first branch is free. <a class="link" href="https://frond.academy">Open Frond</a></p>
-            <figure class="mo-pc__visual"><img src="img/frond.jpg" alt="Frond's Python tree: branches of grown leaves, with Foundations at 94% and Real Systems done" width="1200" height="900"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Arbor chats with any model on your key</h3>
-            <p>OpenRouter, OpenAI, Anthropic, Google or your own endpoint. The key stays in your browser.</p>
-            <figure class="mo-pc__visual"><img src="img/arbor.jpg" alt="Arbor's dark chat screen answering which model should summarise 400 support tickets" width="1200" height="900"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>VPSAgent gives your AI agent a server</h3>
-            <p>Claude Code, Codex or Cursor deploy apps to your Ubuntu VPS. Each change waits for your click. <a class="link" href="https://github.com/VPSAgent/vpsagent">Read the code</a></p>
-            <figure class="mo-pc__visual"><img src="img/vpsagent.jpg" alt="VPSAgent's server overview: processor, memory and disk, three running apps and one deploy waiting for approval" width="1200" height="900"></figure>
-          </li>
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Frond <em>Python on a skill tree</em></span><b>&gt;_</b>
+      <span>Arbor <em>Any model, your key</em></span><b>&gt;_</b>
+      <span>VPSAgent <em>A $5 VPS for your agent</em></span><b>&gt;_</b>
+      <span>SGDev <em>7 videos since October</em></span><b>&gt;_</b>
+      <span>Frond <em>Python on a skill tree</em></span><b>&gt;_</b>
+      <span>Arbor <em>Any model, your key</em></span><b>&gt;_</b>
+      <span>VPSAgent <em>A $5 VPS for your agent</em></span><b>&gt;_</b>
+      <span>SGDev <em>7 videos since October</em></span><b>&gt;_</b>
+    </div>
+  </div>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <header class="sec-head">
+      <p class="mono dim">01 / work</p>
+      <h2 class="sec-title" id="work-title">Selected work <sup class="mono">(03)</sup></h2>
+    </header>
+
+    <div class="stack">
+      <article class="proj" id="frond" style="--i: 0">
+        <div class="proj__info">
+          <p class="proj__no mono">01</p>
+          <h3 class="proj__name">Frond</h3>
+          <p class="proj__claim">Grow real coding skills.</p>
+          <p class="proj__text">A Python course on a visual skill tree. Every lesson is a leaf that grows when you pass it cleanly, and your code is graded by real CPython running in the browser.</p>
+          <dl class="proj__meta mono">
+            <div><dt>status</dt><dd><span class="dot dot--live"></span>live</dd></div>
+            <div><dt>scope</dt><dd>106 lessons, 5 branches</dd></div>
+            <div><dt>stack</dt><dd>Next.js 16, Supabase, Pyodide</dd></div>
+            <div><dt>price</dt><dd>first branch free</dd></div>
+          </dl>
+          <p class="proj__links mono"><a class="arrow" href="https://frond.academy">frond.academy</a></p>
+        </div>
+        <figure class="proj__shot">
+          <div class="win"><div class="win__bar mono"><i></i><i></i><i></i><span>frond.academy</span></div><img src="img/frond-site.jpg" alt="Frond's homepage: Grow real coding skills, next to a Python skill tree with grown leaves" width="1440" height="900" loading="lazy"></div>
+        </figure>
+      </article>
+
+      <article class="proj" id="arbor" style="--i: 1">
+        <div class="proj__info">
+          <p class="proj__no mono">02</p>
+          <h3 class="proj__name">Arbor</h3>
+          <p class="proj__claim">Your key never leaves the browser.</p>
+          <p class="proj__text">A local-first chat client for OpenRouter, OpenAI, Anthropic, Google or your own endpoint. Council mode asks three models, lets them check each other, and merges one answer.</p>
+          <dl class="proj__meta mono">
+            <div><dt>status</dt><dd><span class="dot dot--wip"></span>in progress</dd></div>
+            <div><dt>storage</dt><dd>IndexedDB, nothing on a server</dd></div>
+            <div><dt>stack</dt><dd>React, Vite, Dexie</dd></div>
+            <div><dt>modes</dt><dd>chat, council, pipelines</dd></div>
+          </dl>
+          <p class="proj__links mono"><span class="dim">no public build yet</span></p>
+        </div>
+        <figure class="proj__shot">
+          <div class="win"><div class="win__bar mono"><i></i><i></i><i></i><span>arbor, local</span></div><img src="img/arbor-app.jpg" alt="Arbor's dark chat screen answering which model should summarise 400 support tickets a day" width="1440" height="900" loading="lazy"></div>
+        </figure>
+      </article>
+
+      <article class="proj" id="vpsagent" style="--i: 2">
+        <div class="proj__info">
+          <p class="proj__no mono">03</p>
+          <h3 class="proj__name">VPSAgent</h3>
+          <p class="proj__claim">Give your AI agent a $5 VPS, safely.</p>
+          <p class="proj__text">A self-hosted control plane for Ubuntu. Claude Code, Codex or Cursor deploy isolated apps through it, and every change waits for your Approve click. It never touches the Docker socket.</p>
+          <dl class="proj__meta mono">
+            <div><dt>status</dt><dd><span class="dot dot--live"></span>open source, AGPL-3.0</dd></div>
+            <div><dt>tools</dt><dd>32 MCP tools</dd></div>
+            <div><dt>stack</dt><dd>TypeScript, Hono, React 19, Caddy</dd></div>
+            <div><dt>runs</dt><dd>this site</dd></div>
+          </dl>
+          <p class="proj__links mono"><a class="arrow" href="https://vpsagent.sgdev.es">vpsagent.sgdev.es</a><a class="arrow" href="https://github.com/VPSAgent/vpsagent">github</a></p>
+        </div>
+        <figure class="proj__shot">
+          <div class="win"><div class="win__bar mono"><i></i><i></i><i></i><span>vpsagent.sgdev.es</span></div><img src="img/vpsagent-site.jpg" alt="VPSAgent's homepage: Give your AI agent a $5 VPS, safely, above its server dashboard" width="1440" height="900" loading="lazy"></div>
+        </figure>
+      </article>
     </div>
   </section>
 
-  <section class="section ground-inverse" id="council" aria-labelledby="council-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-5">
-          <h2 id="council-h">Arbor’s council of three models</h2>
-          <p class="t-lead">Turn on Council in Arbor and three models answer at once. Each reads the others and flags mistakes, then a chairman writes one answer.</p>
-          <ul class="facts">
-            <li>It lists where the panel agreed and where it split</li>
-            <li>Two pipelines more: Steelman &amp; Attack, and Draft, Fact-Check, Polish</li>
-          </ul>
-        </div>
-        <div class="frame frame--split span-6 start-7">
-          <div class="dg" data-dg-still data-diagram='{"layout":"lanes","alt":"Your question goes to Arbor&apos;s council, which sends it to Claude, GPT and Gemini at once.","input":{"label":"Your question","icon":"ui:message-square"},"core":{"label":"Council","icon":"ui:users"},"lanes":[{"label":"Claude","icon":"claude","sub":"Panel 1","done":true},{"label":"GPT","icon":"openai","sub":"Panel 2","done":true},{"label":"Gemini","icon":"gemini","sub":"Panel 3","done":true}]}'></div>
-        </div>
+  <section class="channel" id="channel" aria-labelledby="channel-title">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="mono dim">02 / channel</p>
+        <h2 class="sec-title" id="channel-title">On the channel</h2>
+      </div>
+      <a class="btn" href="https://www.youtube.com/@DiegoSGDev?sub_confirmation=1"><span>Subscribe on YouTube</span><span class="btn__arrow" aria-hidden="true">&#8599;</span></a>
+    </header>
+
+    <div class="wall">
+      <div class="wall__top">
+      <a class="vid vid--lead" href="https://www.youtube.com/watch?v=193119Kxsk4">
+        <span class="vid__img"><img src="img/yt-193119Kxsk4.jpg" alt="" width="1280" height="720" loading="lazy"></span>
+        <span class="vid__cap"><span class="mono dim">22 nov · newest</span><b>You’re choosing the wrong AI model for the job</b></span>
+      </a>
+      <a class="vid vid--short" href="https://www.youtube.com/shorts/a2loRL1znJo">
+        <span class="vid__img"><img src="img/short-a2loRL1znJo.jpg" alt="" width="540" height="960" loading="lazy"></span>
+        <span class="vid__cap"><span class="mono dim">short · 23 nov</span><b>Why the “cheaper” AI model costs 6× more</b></span>
+      </a>
+      <a class="vid vid--short" href="https://www.youtube.com/shorts/3Au_bp-PIAU">
+        <span class="vid__img"><img src="img/short-3Au_bp-PIAU.jpg" alt="" width="540" height="960" loading="lazy"></span>
+        <span class="vid__cap"><span class="mono dim">short · 22 nov</span><b>Same AI model. 7× the bill.</b></span>
+      </a>
+      </div>
+      <div class="wall__grid">
+      <a class="vid" href="https://www.youtube.com/watch?v=bWEi3QkmIa0">
+        <span class="vid__img"><img src="img/yt-bWEi3QkmIa0.jpg" alt="" width="1280" height="720" loading="lazy"></span>
+        <span class="vid__cap"><span class="mono dim">16 nov</span><b>The real AI war isn’t about models anymore</b></span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=ZqNycCxplr4">
+        <span class="vid__img"><img src="img/yt-ZqNycCxplr4.jpg" alt="" width="1280" height="720" loading="lazy"></span>
+        <span class="vid__cap"><span class="mono dim">11 nov</span><b>How long until the best AI runs on your desk?</b></span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=mTkIAemrIIg">
+        <span class="vid__img"><img src="img/yt-mTkIAemrIIg.jpg" alt="" width="1280" height="720" loading="lazy"></span>
+        <span class="vid__cap"><span class="mono dim">9 nov</span><b>What if your software had only one user?</b></span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=HYIvOS_AUhc">
+        <span class="vid__img"><img src="img/yt-HYIvOS_AUhc.jpg" alt="" width="1280" height="720" loading="lazy"></span>
+        <span class="vid__cap"><span class="mono dim">14 oct</span><b>I rebuilt Whisper Flow and made it open source</b></span>
+      </a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="questions" aria-labelledby="questions-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-5">
-          <h2 id="questions-h">Questions</h2>
-          <p class="muted">Anything else goes to email or the channel.</p>
-          <div class="ic-list">
-            <a class="ic-row" href="https://www.youtube.com/@DiegoSGDev"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-land" src="assets/icons/youtube.svg" alt="" width="40" height="28"></span><span><b>YouTube</b> <span class="muted">@DiegoSGDev</span></span></a>
-            <a class="ic-row" href="https://github.com/diegosg-dev"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-ink" src="assets/icons/github.svg" alt="" width="40" height="39"></span><span><b>GitHub</b> <span class="muted">diegosg-dev</span></span></a>
-            <a class="ic-row" href="https://x.com/DiegoSGDev"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-ink" src="assets/icons/x.svg" alt="" width="39" height="40"></span><span><b>X</b> <span class="muted">@DiegoSGDev</span></span></a>
-          </div>
-          <p><a class="link" href="mailto:hello@sgdev.es">Email hello@sgdev.es</a></p>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Is the code open source?</h3><p>VPSAgent is, under AGPL-3.0. Frond and Arbor are private.</p></div>
-          <div class="faq__item"><h3>What does Frond cost?</h3><p>The first branch is free. A whole tree is $40 once, or $18 a month for all trees.</p></div>
-          <div class="faq__item"><h3>Can I use Arbor today?</h3><p>Not yet. Arbor has no public site so far.</p></div>
-          <div class="faq__item"><h3>Where does VPSAgent run?</h3><p>On your own Ubuntu 22.04 or 24.04 LTS server. It never mounts the Docker socket.</p></div>
-          <div class="faq__item"><h3>What is the channel about?</h3><p>What AI models cost, which one fits a job, and the tools I build to test them.</p></div>
-          <div class="faq__item"><h3>Who makes SGDev?</h3><p>Diego, an economics student who builds and tests AI tools in public.</p></div>
-        </div>
+  <section class="about" id="about" aria-labelledby="about-title">
+    <header class="sec-head">
+      <p class="mono dim">03 / about</p>
+      <h2 class="sr-only" id="about-title">About Diego</h2>
+    </header>
+    <p class="about__big" data-reveal>I study economics, so I can’t look at a model without asking what it costs. I build the tools I want, run them on a server I control, and put the numbers on camera.</p>
+    <div class="about__cols">
+      <div>
+        <p class="mono dim">writes</p>
+        <p>TypeScript, Python, a lot of Dockerfiles</p>
+      </div>
+      <div>
+        <p class="mono dim">ships with</p>
+        <p>Next.js, React, Supabase, Caddy, an Ubuntu VPS</p>
+      </div>
+      <div>
+        <p class="mono dim">right now</p>
+        <p>The next branches of Frond’s Python tree</p>
       </div>
     </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <p class="mono dim">04 / contact</p>
+    <h2 class="sr-only" id="contact-title">Contact</h2>
+    <a class="contact__mail" href="mailto:hello@sgdev.es"><span class="contact__fill" aria-hidden="true">hello@sgdev.es</span>hello@sgdev.es</a>
+    <ul class="contact__links mono">
+      <li><a class="arrow" href="https://www.youtube.com/@DiegoSGDev">youtube<span class="dim">/@DiegoSGDev</span></a></li>
+      <li><a class="arrow" href="https://github.com/diegosg-dev">github<span class="dim">/diegosg-dev</span></a></li>
+      <li><a class="arrow" href="https://x.com/DiegoSGDev">x<span class="dim">/DiegoSGDev</span></a></li>
+    </ul>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Subscribe on YouTube</h2>
-        <p>New videos on what AI models cost and the tools I build to test them.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://www.youtube.com/@DiegoSGDev?sub_confirmation=1">Subscribe on YouTube<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><svg class="logo-prompt" viewBox="12 18 40 30" aria-hidden="true"><path d="M15 22L28 32L15 42" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="square"/><path d="M34 44H49" stroke="currentColor" stroke-width="5.5" stroke-linecap="square"/></svg>SGDev</a>
-          <p class="footer__lede">AI tools and videos by Diego</p>
-        </div>
-        <div class="span-2 start-5 footer__col"><h3>Videos</h3><ul><li><a href="#videos">Latest videos</a></li><li><a href="https://www.youtube.com/@DiegoSGDev">YouTube channel</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="https://frond.academy">Frond</a></li><li><a href="https://vpsagent.sgdev.es">VPSAgent</a></li><li><a href="#projects">Arbor</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Council</h3><ul><li><a href="#council">How it works</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#questions">All questions</a></li><li><a href="mailto:hello@sgdev.es">Email</a></li><li><a href="https://github.com/diegosg-dev">GitHub</a></li><li><a href="https://x.com/DiegoSGDev">X</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 SGDev</span>
-        <span>Product names and logos are trademarks of their owners</span>
-      </div>
-    </div>
-  </div>
+<footer class="foot mono">
+  <span>&copy; 2026 SGDev</span>
+  <span class="dim">hand-written HTML, served from a VPS that VPSAgent runs</span>
+  <button class="foot__term" type="button" data-term-open>press <span class="kbd">/</span> for the terminal</button>
 </footer>
 
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="https://www.youtube.com/@DiegoSGDev?sub_confirmation=1">Subscribe on YouTube</a>
-</nav>
+<div class="term" id="term" role="dialog" aria-modal="true" aria-labelledby="term-title" hidden>
+  <div class="term__win">
+    <div class="term__bar mono"><i></i><i></i><i></i><span id="term-title">sgdev.es: terminal</span><button type="button" class="term__x" data-term-close aria-label="Close the terminal">esc</button></div>
+    <div class="term__out mono" id="term-out" aria-live="polite"></div>
+    <form class="term__line mono" id="term-form" autocomplete="off">
+      <label for="term-in"><span class="blue">diego@sgdev</span>:<span class="dim">~</span>$</label>
+      <input id="term-in" type="text" spellcheck="false" autocapitalize="off" aria-describedby="term-hint">
+    </form>
+    <p class="term__hint mono dim" id="term-hint">try: help, work, frond, videos, email · tab completes · esc closes</p>
+  </div>
+</div>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
+<script src="main.js" defer></script>
 </body>
 </html>
