@@ -151,45 +151,6 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => s && navObs.observe(s));
 
-  /* ------------------------------------------------------------ work: each card settles back as the next one covers it */
-  const cards = $$('.proj');
-  const wide = matchMedia('(min-width: 1101px)');
-  function stackCards() {
-    if (!wide.matches || reduced) { cards.forEach((c) => { c.style.transform = ''; c.style.filter = ''; }); return; }
-    cards.forEach((c, i) => {
-      const next = cards[i + 1];
-      if (!next) { c.style.transform = ''; c.style.filter = ''; return; }
-      const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
-      const p = clamp((a.bottom - b.top) / a.height);
-      c.style.transform = `scale(${1 - p * 0.06})`;
-      c.style.filter = `brightness(${1 - p * 0.45})`;
-    });
-  }
-
-  /* ------------------------------------------------------------ about: the sentence lights up word by word as you read */
-  const big = $('[data-reveal]');
-  let words = [];
-  if (big) {
-    const keys = new Set(['economics,', 'costs.', 'control,', 'camera.']);
-    words = big.textContent.trim().split(/\s+/).map((w) => {
-      const s = document.createElement('span'); s.className = 'w' + (keys.has(w) ? ' is-key' : ''); s.textContent = w; return s;
-    });
-    big.textContent = '';
-    words.forEach((s, i) => { big.append(s); if (i < words.length - 1) big.append(' '); });
-    if (reduced) words.forEach((s) => s.classList.add('is-on'));
-  }
-  function revealWords() {
-    if (!big || reduced) return;
-    const r = big.getBoundingClientRect(), vh = innerHeight;
-    const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
-    const n = Math.round(p * words.length);
-    words.forEach((s, i) => s.classList.toggle('is-on', i < n));
-  }
-
-  let ticking = false;
-  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { stackCards(); revealWords(); ticking = false; }); };
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
-
   /* ------------------------------------------------------------ the terminal */
   const term = $('#term'), out = $('#term-out'), form = $('#term-form'), input = $('#term-in');
   const YT = 'https://www.youtube.com/@DiegoSGDev';
@@ -204,20 +165,20 @@
 
   const CMDS = {
     help: () => [
-      '<span class="hl">whoami</span>      who runs this site',
+      '<span class="hl">whoami</span>      who is this',
       '<span class="hl">ls</span>          the projects',
       '<span class="hl">frond</span>       <span class="hl">arbor</span>       <span class="hl">vpsagent</span>',
       '<span class="hl">videos</span>      the latest videos',
       '<span class="hl">subscribe</span>   open the YouTube subscribe page',
       '<span class="hl">email</span>       <span class="hl">github</span>      <span class="hl">x</span>      <span class="hl">youtube</span>',
-      '<span class="hl">cd</span> work|channel|about|contact',
+      '<span class="hl">cd</span> work|channel|contact',
       '<span class="hl">clear</span>       <span class="hl">exit</span>',
     ].join('\n'),
-    whoami: () => 'diego, economics student.\nbuilds AI tools, runs them on a $5 VPS, and films what the models cost.',
-    ls: () => `<span class="hl">frond/</span>      python on a skill tree           live\n<span class="hl">arbor/</span>      any model, your own key          in progress\n<span class="hl">vpsagent/</span>   a $5 vps for your ai agent       open source`,
-    frond: () => `Frond: grow real coding skills.\n106 python lessons in 5 branches, graded by real CPython in the browser.\nfirst branch free. ${a(LINKS.frond)}`,
-    arbor: () => 'Arbor: your key never leaves the browser.\nchat with OpenRouter, OpenAI, Anthropic, Google or your own endpoint.\ncouncil mode: three models answer, check each other, one merges.\nno public build yet.',
-    vpsagent: () => `VPSAgent: give your AI agent a $5 VPS, safely.\n32 MCP tools, human approvals, zero docker socket. AGPL-3.0.\n${a(LINKS.vpsagent)}  ${a('https://github.com/VPSAgent/vpsagent', 'github')}`,
+    whoami: () => 'diego. sgdev. i build stuff.',
+    ls: () => '<span class="hl">frond/</span>  <span class="hl">arbor/</span>  <span class="hl">vpsagent/</span>',
+    frond: () => `Frond. learning platform.\n${a(LINKS.frond)}`,
+    arbor: () => 'Arbor. AI chat app.\ncoming soon.',
+    vpsagent: () => `VPSAgent. give your AI agent a VPS, safely.\n${a(LINKS.vpsagent)}  ${a('https://github.com/VPSAgent/vpsagent', 'github')}`,
     videos: () => [
       ['193119Kxsk4', '22 nov', 'You’re choosing the wrong AI model for the job'],
       ['a2loRL1znJo', '23 nov', 'Why the “cheaper” AI model costs 6× more', 1],
@@ -227,7 +188,7 @@
     ].map(([id, d, t, s]) => `${d.padEnd(7)} ${a(`https://www.youtube.com/${s ? 'shorts/' : 'watch?v='}${id}`, t)}`).join('\n'),
     email: () => `write to ${a('mailto:hello@sgdev.es', 'hello@sgdev.es')}`,
     contact: () => CMDS.email(),
-    projects: () => CMDS.ls(), work: goto('#work'), channel: goto('#channel'), about: goto('#about'),
+    projects: () => CMDS.ls(), work: goto('#work'), channel: goto('#channel'),
     github: openLink('github'), x: openLink('x'), youtube: openLink('youtube'), subscribe: openLink('subscribe'),
     clear: () => { out.innerHTML = ''; return null; },
     exit: () => { close(); return null; },
