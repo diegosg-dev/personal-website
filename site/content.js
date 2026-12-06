@@ -46,6 +46,24 @@ window.SITE_CONTENT = {
   // Tip: Leave `url` empty ("") if a project is still in progress.
   projects: [
     {
+      title: "Frond",
+      description:
+        "Learn Python on a visual skill tree. Each concept is a leaf that grows when you pass it cleanly. Your code runs and is graded by real CPython in the browser, and an AI mentor nudges you with questions instead of answers.",
+      category: "Websites",
+      year: "2026",
+      url: "https://frond.academy",
+      repoUrl: "",
+    },
+    {
+      title: "Arbor",
+      description:
+        "A local-first, bring-your-own-key AI chat client. Your API keys stay in your browser, and requests go straight to the provider you choose.",
+      category: "LLMs",
+      year: "2026",
+      url: "",
+      repoUrl: "",
+    },
+    {
       title: "VPSAgent",
       description:
         "Let your existing AI agent deploy and manage isolated Docker apps on an Ubuntu VPS with human approvals and zero root Docker socket access.",
