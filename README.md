@@ -1,19 +1,25 @@
 # sgdev.es
 
-A minimal, fast, dark-themed personal website and project directory for **sgdev.es**.
+A dark, one-page site for **sgdev.es**: the SGDev YouTube channel and three projects (Frond, Arbor, VPSAgent).
 
-It is built with plain HTML, CSS, and JavaScript (no heavy build tools or frameworks to maintain), so it loads almost instantly and is easy to edit and host on an Ubuntu VPS.
+It is plain HTML, CSS and JavaScript with no build step, so it loads fast and is easy to host on an Ubuntu VPS.
 
-## How to update your site (no coding needed)
+## What is where
 
-All of your text, social links, and projects live in one file: **`site/content.js`**.
+- `site/index.html`: every word on the page, the links, and the order of the sections.
+- `site/img/`: the project screenshots (`frond.jpg`, `arbor.jpg`, `vpsagent.jpg`, 1200x900) and the video thumbnails (`yt-<video id>.jpg`).
+- `site/assets/`: the design system (layout, buttons, motion, the diagram). Leave it as it is.
+- `site/favicon.svg`: the `>_` logo.
 
-Open `site/content.js` to:
-- Change your short introduction (`headline` and `summary`)
-- Replace the placeholder social links (`GitHub`, `X`, `LinkedIn`, `Email`) with your real profiles, or delete any you don't use
-- Add, edit, or remove items in the `projects` list (categories like `AI`, `Websites`, `Tools`, `Repos` automatically appear in the filter bar)
+## How to update the site
 
-Save the file and refresh your browser—that's it.
+Ask your coding agent in plain words, for example "add my newest video to the videos section" or "replace the Arbor screenshot with this file". The parts it will touch:
+
+- **Videos:** the `#videos` section in `site/index.html`. A thumbnail comes from `https://i.ytimg.com/vi/<video id>/maxresdefault.jpg`.
+- **Projects:** the three steps in the `#projects` section, each with one screenshot.
+- **Questions:** the `#questions` section.
+
+Save, refresh the browser, and check it on a phone-sized window too.
 
 ## How to preview locally
 
