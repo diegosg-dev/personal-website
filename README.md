@@ -1,6 +1,6 @@
 # sgdev.es
 
-A dark, one-page site for **sgdev.es**: the SGDev YouTube channel and three projects (Frond, Arbor, VPSAgent).
+A dark, one-page site for **sgdev.es**: the SGDev YouTube channel and four projects (Frond, Arbor, VPSAgent, Zoomies).
 
 It is plain HTML, CSS and JavaScript with no build step, so it loads fast and is easy to host on an Ubuntu VPS.
 
@@ -8,8 +8,8 @@ It is plain HTML, CSS and JavaScript with no build step, so it loads fast and is
 
 - `site/index.html`: every word on the page, the links, and the order of the sections.
 - `site/styles.css`: the look (colours at the top: `--bg`, `--blue`, the three fonts).
-- `site/main.js`: the moving parts: the ASCII `>_` in the hero (it follows the mouse), the stacking project cards, the about text that lights up as you scroll, and the terminal you open with `/`.
-- `site/img/`: the project screenshots (`frond-site.jpg`, `arbor-app.jpg`, `vpsagent-site.jpg`, 1440x900) and the video thumbnails (`yt-<id>.jpg`, shorts as `short-<id>.jpg`).
+- `site/main.js`: the moving parts: the ASCII `>_` in the hero (it follows the mouse), pausing the project animations off screen, and the terminal you open with `/`.
+- `site/img/`: the project screenshots (`frond.webp`, `arbor.webp`, `vpsagent.webp`: the top of each site, 1280x2400, scrolled on hover) and the video thumbnails (`yt-<id>.jpg`, shorts as `short-<id>.jpg`).
 - `site/favicon.svg`: the `>_` logo. `site/share.jpg`: the picture shown when someone shares the link.
 
 ## How to update the site
@@ -17,8 +17,7 @@ It is plain HTML, CSS and JavaScript with no build step, so it loads fast and is
 Ask your coding agent in plain words, for example "add my newest video to the channel section" or "replace the Arbor screenshot with this file". The parts it will touch:
 
 - **Videos:** the `#channel` section in `site/index.html` (and the `videos` command in `site/main.js`). A thumbnail comes from `https://i.ytimg.com/vi/<video id>/maxresdefault.jpg`, a short's from `.../oar2.jpg`.
-- **Projects:** the three cards in the `#work` section.
-- **The numbers in the hero** (projects, videos, lessons): `hero__stats` in `site/index.html`.
+- **Projects:** the cards in the `#work` section, the `(04)` next to its title, the ticker, and the project commands in `site/main.js`. The Zoomies picture is drawn in the page and animated in `site/styles.css`.
 
 Save, refresh the browser, and check it on a phone-sized window too.
 

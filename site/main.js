@@ -151,6 +151,10 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => s && navObs.observe(s));
 
+  /* ------------------------------------------------------------ project animations only run while you can see them */
+  const animObs = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting)));
+  $$('[data-anim]').forEach((el) => animObs.observe(el));
+
   /* ------------------------------------------------------------ the terminal */
   const term = $('#term'), out = $('#term-out'), form = $('#term-form'), input = $('#term-in');
   const YT = 'https://www.youtube.com/@DiegoSGDev';
@@ -167,7 +171,7 @@
     help: () => [
       '<span class="hl">whoami</span>      who is this',
       '<span class="hl">ls</span>          the projects',
-      '<span class="hl">frond</span>       <span class="hl">arbor</span>       <span class="hl">vpsagent</span>',
+      '<span class="hl">frond</span>       <span class="hl">arbor</span>       <span class="hl">vpsagent</span>    <span class="hl">zoomies</span>',
       '<span class="hl">videos</span>      the latest videos',
       '<span class="hl">subscribe</span>   open the YouTube subscribe page',
       '<span class="hl">email</span>       <span class="hl">github</span>      <span class="hl">x</span>      <span class="hl">youtube</span>',
@@ -175,10 +179,11 @@
       '<span class="hl">clear</span>       <span class="hl">exit</span>',
     ].join('\n'),
     whoami: () => 'diego. sgdev. i build stuff.',
-    ls: () => '<span class="hl">frond/</span>  <span class="hl">arbor/</span>  <span class="hl">vpsagent/</span>',
+    ls: () => '<span class="hl">frond/</span>  <span class="hl">arbor/</span>  <span class="hl">vpsagent/</span>  <span class="hl">zoomies/</span>',
     frond: () => `Frond. learning platform.\n${a(LINKS.frond)}`,
-    arbor: () => 'Arbor. AI chat app.\ncoming soon.',
+    arbor: () => 'Arbor. Claude, GPT and Gemini in one app.\ninvite-only beta.',
     vpsagent: () => `VPSAgent. give your AI agent a VPS, safely.\n${a(LINKS.vpsagent)}  ${a('https://github.com/VPSAgent/vpsagent', 'github')}`,
+    zoomies: () => 'Zoomies. screen recorder that zooms in where you click.\nrelease tbd.',
     videos: () => [
       ['193119Kxsk4', '22 nov', 'You’re choosing the wrong AI model for the job'],
       ['a2loRL1znJo', '23 nov', 'Why the “cheaper” AI model costs 6× more', 1],
