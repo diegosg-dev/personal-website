@@ -90,9 +90,7 @@ a { color: inherit; }
 /* ---------------------------------------------------------------- work: big pictures, one line each */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vh, 64px) clamp(16px, 2vw, 28px); padding: 0 var(--pad); }
 .card { display: block; min-width: 0; color: inherit; text-decoration: none; }
-.card--wide { grid-column: 1 / -1; }
 .card__shot { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 10; container-type: size; border-radius: 14px; background: var(--bg-2); box-shadow: 0 0 0 1px var(--line-2); transition: box-shadow 240ms var(--ease); }
-.card--wide .card__shot { aspect-ratio: 21 / 10; }
 /* the screenshots are taller than their frame: pointing at one scrolls through the site */
 .card__shot img { width: 100%; height: auto; transition: transform 1.2s var(--ease); }
 .card__shot svg { display: block; width: 100%; height: 100%; }
@@ -183,6 +181,9 @@ a.card:focus-visible { outline-offset: 8px; border-radius: 14px; }
 .term__hint { margin: 0; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 12px; }
 
 /* ---------------------------------------------------------------- responsive */
+/* wide monitors: keep the project pictures from filling the screen */
+@media (min-width: 1700px) { .card__shot { aspect-ratio: 2 / 1; } }
+@media (min-width: 2200px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .card__shot { aspect-ratio: 16 / 10; } }
 @media (max-width: 1100px) {
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
 }
@@ -196,7 +197,6 @@ a.card:focus-visible { outline-offset: 8px; border-radius: 14px; }
   .mega { line-height: 0.9; }
   .ticker span { font-size: 26px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
-  .card--wide .card__shot { aspect-ratio: 16 / 10; }
   .card__body { grid-template-columns: auto minmax(0, 1fr); margin-top: 16px; }
   .card__url { grid-column: 2; justify-self: start; }
   .contact__mail { font-size: 13.4vw; -webkit-text-stroke-width: 1px; }
