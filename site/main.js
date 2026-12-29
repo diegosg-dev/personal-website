@@ -3,8 +3,8 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saving = navigator.connection && navigator.connection.saveData;
 
-  /* the opening film: only the one that is shown is fetched, and it rests while off screen */
-  const films = [...document.querySelectorAll('.film video')];
+  /* the opening film and the silent loops of the promos: fetched only when shown, and resting while off screen */
+  const films = [...document.querySelectorAll('.film video, [data-play=film] video')];
   const seen = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
     if (!isIntersecting) return v.pause();
     if (!v.src) v.src = v.dataset.src;
@@ -12,10 +12,31 @@
   }));
   if (!still && !saving) films.forEach((v) => seen.observe(v));
 
+  /* promos: a click opens the whole film with sound; the sketches move while pointed at. Without this, the link opens the file */
+  const player = document.querySelector('.player'), screen = player.querySelector('video'); let from;
+  document.querySelectorAll('[data-play]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || !player.showModal) return;
+      e.preventDefault(); from = a;
+      player.setAttribute('aria-label', a.getAttribute('aria-label').replace(/^Play /, ''));
+      screen.src = a.getAttribute('href'); player.showModal(); document.documentElement.style.overflow = 'hidden';
+      films.forEach((v) => v.pause()); screen.play().catch(() => {});
+    });
+    if (a.dataset.play !== 'sketch' || still || saving) return;
+    const v = a.querySelector('video');
+    a.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); });
+    a.addEventListener('pointerleave', () => v.pause());
+  });
+  player.querySelector('button').addEventListener('click', () => player.close());
+  player.addEventListener('close', () => {
+    screen.pause(); screen.removeAttribute('src'); screen.load(); document.documentElement.style.overflow = ''; from.focus({ preventScroll: true });
+    films.forEach((v) => { if (v.src) { seen.unobserve(v); seen.observe(v); } }); // the loops on screen carry on
+  });
+
   /* the menu stays in view over the opening and the projects, and steps aside while one section slides away, so it never crosses a name */
   const bar = document.querySelector('.top'), after = document.querySelector('.side'), parts = document.querySelectorAll('.hero, .chapter');
   const pinBar = () => {
-    bar.classList.toggle('is-fixed', after.getBoundingClientRect().top > 70);
+    bar.classList.toggle('is-fixed', !!after && after.getBoundingClientRect().top > 70);
     bar.classList.toggle('is-away', scrollY > 0 && [...parts].some((e) => { const b = e.getBoundingClientRect().bottom; return b > 8 && b < innerHeight * .97; }));
   };
   addEventListener('scroll', pinBar, { passive: true }); pinBar();
