@@ -21,7 +21,7 @@ The Blender source of the scenes is not in this public repository. It is kept in
 Ask your coding agent in plain words, for example "add my newest video". The parts it will touch:
 
 - **Videos:** the `#videos` section in `site/index.html`, newest first. The newest is the big one (`latest`), the others are rows in `list`. A thumbnail comes from `https://i.ytimg.com/vi/<video id>/maxresdefault.jpg`.
-- **Promos:** the `#promos` section. Before adding a Frond post, check its `status` in Frond’s `assets.json`: some may only be shown once Frond is open.
+- **Promos:** the `#promos` section, and the same section again in `site/promos/index.html` (sgdev.es/promos). Change both. Before adding a Frond post, check its `status` in Frond’s `assets.json`: some may only be shown once Frond is open.
 - **Main projects:** a `chapter` in `#projects`, its scene, and its tag in the opening film.
 - **Smaller projects:** the `side` section.
 

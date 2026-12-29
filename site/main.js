@@ -36,7 +36,7 @@
   /* the menu stays in view over the opening and the projects, and steps aside while one section slides away, so it never crosses a name */
   const bar = document.querySelector('.top'), after = document.querySelector('.side'), parts = document.querySelectorAll('.hero, .chapter');
   const pinBar = () => {
-    bar.classList.toggle('is-fixed', after.getBoundingClientRect().top > 70);
+    bar.classList.toggle('is-fixed', !!after && after.getBoundingClientRect().top > 70);
     bar.classList.toggle('is-away', scrollY > 0 && [...parts].some((e) => { const b = e.getBoundingClientRect().bottom; return b > 8 && b < innerHeight * .97; }));
   };
   addEventListener('scroll', pinBar, { passive: true }); pinBar();
