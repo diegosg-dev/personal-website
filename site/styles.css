@@ -78,6 +78,35 @@ h1 { position: relative; margin: 0 auto; padding: clamp(62px, 12svh, 150px) var(
 .side p:nth-child(2) img { border: 1px solid #dcdcdc; }
 .side b { display: block; font-size: 22px; color: var(--ink); }
 
+/* ------------------------------------------------ promos: the marketing films and posts, on black */
+.promos { padding: clamp(64px, 9vw, 180px) var(--pad); background: var(--ink); color: #fff; }
+.promos :focus-visible { outline-color: #fff; }
+.promos header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: clamp(32px, 4.4vw, 84px); }
+.promos .big { margin-left: -.02em; font-size: clamp(84px, 20vw, 420px); }
+.promos header p { max-width: 14em; font-weight: 500; font-size: clamp(22px, 2.05vw, 38px); line-height: 1.16; letter-spacing: -0.015em; text-wrap: balance; }
+.promos h3 { margin: clamp(56px, 6.4vw, 120px) 0 clamp(20px, 2vw, 36px); font-weight: 600; font-size: clamp(24px, 2.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+/* widths follow each film's shape, so every film in a row is equally tall */
+.reel { display: flex; flex-wrap: wrap; gap: clamp(28px, 3vw, 56px) clamp(12px, 1.4vw, 28px); }
+.reel--strip { flex-wrap: nowrap; }
+.promo { min-width: 0; text-decoration: none; }
+.promo--full { flex: 0 0 100%; }
+.promo--wide { flex: 16 1 0; }
+.promo--tall { flex: 5.0625 1 0; }
+.promo__pic { position: relative; display: block; overflow: hidden; border-radius: clamp(10px, 1.2vw, 22px); background: #262626; }
+.promo--full .promo__pic { border-radius: clamp(14px, 1.6vw, 30px); }
+.promo video { width: 100%; height: auto; }
+.promo__pic::after { content: ""; position: absolute; left: clamp(10px, 1.1vw, 20px); bottom: clamp(10px, 1.1vw, 20px); width: clamp(44px, 3.6vw, 68px); aspect-ratio: 1; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23131313'/%3E%3C/svg%3E") center / 62% no-repeat; transition: transform 300ms var(--ease); }
+.promo:hover .promo__pic::after { transform: scale(1.14); }
+.promo__text { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 12px; font-size: 18px; line-height: 1.3; color: #b4b4b4; font-variant-numeric: tabular-nums; }
+.promo__text b { color: #fff; }
+.posts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 28px); }
+.posts img { width: 100%; border-radius: clamp(8px, .9vw, 16px); }
+.player { max-width: none; max-height: none; width: 100%; height: 100%; padding: 0; border: 0; background: #000; }
+.player[open] { display: grid; place-items: center; }
+.player::backdrop { background: #000; }
+.player video { max-width: none; width: 100vw; height: 100svh; object-fit: contain; }
+.player button { position: absolute; top: max(14px, env(safe-area-inset-top)); right: var(--pad); height: 48px; padding: 0 22px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font: 600 18px/1 "Gabarito", system-ui, sans-serif; cursor: pointer; }
+
 /* ------------------------------------------------ videos */
 .videos { padding: clamp(64px, 9vw, 180px) var(--pad) clamp(64px, 9vw, 180px); }
 .videos header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: clamp(32px, 4.4vw, 84px); }
@@ -86,7 +115,7 @@ h1 { position: relative; margin: 0 auto; padding: clamp(62px, 12svh, 150px) var(
 .latest__img { position: relative; overflow: hidden; border-radius: clamp(14px, 1.6vw, 30px); aspect-ratio: 16 / 9; }
 .latest img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
 .latest:hover img { transform: scale(1.03); }
-.latest__img::after { content: ""; position: absolute; left: 50%; top: 50%; width: clamp(64px, 6.6vw, 120px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) scale(.6); opacity: 0; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23131313'/%3E%3C/svg%3E") center / 62%; transition: transform 400ms var(--ease), opacity 200ms; }
+.latest__img::after { content: ""; position: absolute; left: 50%; top: 50%; width: clamp(64px, 6.6vw, 120px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%) scale(.6); opacity: 0; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23131313'/%3E%3C/svg%3E") center / 62% no-repeat; transition: transform 400ms var(--ease), opacity 200ms; }
 .latest:is(:hover, :focus-visible) .latest__img::after { transform: translate(-50%, -50%); opacity: 1; }
 .latest__text { display: grid; gap: 14px; }
 .latest__text small { justify-self: start; padding: 5px 14px 6px; border-radius: 99px; background: var(--sky); font-size: 17px; font-weight: 600; }
@@ -133,13 +162,27 @@ h1 { position: relative; margin: 0 auto; padding: clamp(62px, 12svh, 150px) var(
   .list time { align-self: start; }
   .list span { display: none; }
   .tag { font-size: 15px; padding: 5px 12px 6px; }
+  .reel:not(.reel--strip) .promo--wide { flex: 0 0 100%; }
+  /* sketches and posts slide sideways */
+  .reel--strip, .posts { display: flex; gap: 12px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .reel--strip .promo, .posts img { flex: none; scroll-snap-align: start; }
+  .reel--strip .promo--tall { width: 158px; }
+  .reel--strip .promo--wide { width: 499px; }
+  .posts img { width: min(64vw, 300px); }
 }
 @media (max-width: 520px) {
   .top { font-size: 17px; }
   .top nav { gap: 16px; }
+  .promos header p { max-width: none; }
   .go { height: 54px; padding: 0 22px; font-size: 18px; }
   .bye { padding-bottom: 42vw; }
   .bye .scene { width: 130%; left: -26%; }
+}
+
+@media (max-width: 385px) {
+  .top { font-size: 16px; }
+  .top > a { font-size: 22px; }
+  .top nav { gap: 12px; }
 }
 
 /* a tablet on its side */
